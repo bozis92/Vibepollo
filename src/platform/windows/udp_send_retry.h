@@ -6,7 +6,10 @@
 #include <WinSock2.h>
 
 namespace platf::udp_send_retry {
-  constexpr auto retry_budget = std::chrono::milliseconds {2};
+  // A whole PyroWave frame can sit in the socket queue while the NIC drains it, and
+  // a loaded host may not reschedule the sender within 2 ms. Dropping the rest of
+  // the frame costs more than a few milliseconds of delay.
+  constexpr auto retry_budget = std::chrono::milliseconds {8};
 
   struct result_t {
     int error = 0;
