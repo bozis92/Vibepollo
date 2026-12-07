@@ -3567,9 +3567,10 @@ namespace stream {
       return -1;
     }
 
-    // Set video socket send buffer size (SO_SENDBUF) to 1MB
+    // Set video socket send buffer size (SO_SENDBUF) to 4MB, matching the PyroWave
+    // UDP probe. High-bitrate PyroWave frames approach 1MB each.
     try {
-      ctx.video_sock.set_option(boost::asio::socket_base::send_buffer_size(1024 * 1024));
+      ctx.video_sock.set_option(boost::asio::socket_base::send_buffer_size(4 * 1024 * 1024));
     } catch (...) {
       BOOST_LOG(error) << "Failed to set video socket send buffer size (SO_SENDBUF)";
     }
